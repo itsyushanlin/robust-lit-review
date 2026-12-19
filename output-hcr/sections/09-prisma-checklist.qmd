@@ -1,0 +1,33 @@
+# Appendix: PRISMA 2020 Checklist {.appendix}
+
+| Section / Item | # | Where reported / status |
+|---|---|---|
+| Title | 1 | Title: identified as a systematic review |
+| Abstract | 2 | Structured abstract (background, methods, results, conclusions) |
+| Rationale | 3 | Introduction, paragraphs 1–4 |
+| Objectives | 4 | Introduction, *Objectives* (two PICO questions) |
+| Eligibility criteria | 5 | Methods, *Eligibility Criteria* (PICOS) |
+| Information sources | 6 | Methods, *Information Sources*: PubMed only; date of search 19 Dec 2026 |
+| Search strategy | 7 | Methods, *Search Strategy*: three full search strings reported verbatim |
+| Selection process | 8 | Methods, *Selection Process*: LLM-agent screening with single-model adjudication of borderline records; no dual human screening |
+| Data collection process | 9 | Methods, *Data Collection*: LLM first pass plus re-extraction of 25 abstracts; no imputation |
+| Data items | 10a–b | Methods, *Eligibility Criteria* (outcomes) and *Data Collection* (variables) |
+| Study risk of bias assessment | 11 | **Not performed** (abstract-level review); see Methods and Limitations |
+| Effect measures | 12 | Methods, *Synthesis Methods* (MD, SMD, Hedges *g*, RR, HR, OR, ICER) |
+| Synthesis methods | 13a–f | Methods, *Synthesis Methods*: narrative and tabular synthesis; no new meta-analysis, heterogeneity or sensitivity analysis |
+| Reporting bias assessment | 14 | **Not performed**; acknowledged in Limitations |
+| Certainty assessment | 15 | GRADE ratings quoted from source reviews where available; no de novo GRADE |
+| Study selection | 16a–b | Methods, *Study Selection Results* and @fig-prisma, with exclusion reasons |
+| Study characteristics | 17 | @tbl-hybrid-rct, @tbl-costs and text of the Results sections |
+| Risk of bias in studies | 18 | Not available (see item 11); design and directness described per study |
+| Results of individual studies | 19 | Clinical Effectiveness and Costs sections; exact estimates with 95% CIs |
+| Results of syntheses | 20a–d | Clinical Effectiveness and Costs sections (narrative) |
+| Reporting biases | 21 | Not assessed |
+| Certainty of evidence | 22 | Discussion, *Limitations*, item 3 |
+| Discussion | 23a–d | Discussion: interpretation, limitations, implications, research priorities |
+| Registration and protocol | 24a–c | Not registered; no protocol prepared; methods fully reported here |
+| Support | 25 | No external funding |
+| Competing interests | 26 | None declared |
+| Availability of data, code, materials | 27 | Search results, screening decisions, extraction data and code are in the *robust-lit-review* repository (`output-hcr/`, `src/litreview/`) |
+
+*Adapted from Page MJ, McKenzie JE, Bossuyt PM, et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. BMJ. 2021;372:n71.*

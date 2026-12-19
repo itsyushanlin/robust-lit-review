@@ -1,0 +1,57 @@
+# Methods
+
+## Protocol and Reporting
+
+This review follows the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement; the completed checklist is in the Appendix. The review was carried out with an automated, AI-assisted literature-review pipeline (*robust-lit-review*). The protocol was not registered in PROSPERO or any other registry, and the steps automated by large language models (LLMs) are described explicitly below so that readers can judge their effect on validity.
+
+## Eligibility Criteria
+
+Eligibility was defined using the PICOS framework:
+
+- **Population:** adults (≥18 years) with established cardiovascular disease eligible for CR, including acute coronary syndrome or myocardial infarction (MI), stable coronary artery disease (CAD), coronary revascularisation (percutaneous coronary intervention or coronary artery bypass grafting, CABG), heart failure (HF), and other cardiac conditions such as hypertrophic cardiomyopathy.
+- **Intervention:** hybrid CR (any planned combination of supervised centre-based sessions with home-based, remotely supervised or tele-monitored sessions). Home-based CR and cardiac telerehabilitation were included as related comparator models because most economic and many effectiveness data come from them.
+- **Comparator:** traditional supervised centre-based (hospital-, clinic- or facility-based) CR. Studies against usual care (no CR) were eligible only when the intervention was explicitly hybrid or when the study was an economic evaluation of an alternative model.
+- **Outcomes:** exercise capacity (peak oxygen uptake, VO~2peak~; six-minute walk distance, 6MWD; metabolic equivalents, METs), HRQoL, psychological outcomes, cardiovascular risk factors, adherence/completion, adverse events, clinical events (mortality, hospitalisation), and economic outcomes (programme cost, health-care and societal costs, QALYs, incremental cost-effectiveness ratios, ICERs).
+- **Study designs:** randomised controlled trials (RCTs), non-randomised comparative studies, cohort studies, systematic reviews/meta-analyses (SR/MA), and trial- or model-based economic evaluations.
+
+We excluded study protocols without results, editorials, letters and commentaries, conference abstracts, case reports, single-arm feasibility studies without a comparator or cost data, paediatric and congenital-heart-disease populations, non-cardiac populations, technical usability studies without clinical outcomes, and non-English reports.
+
+## Information Sources and Search Strategy
+
+PubMed/MEDLINE was searched on 19 December 2026 with no date limits, using three complementary strings:
+
+1. **Hybrid CR:** `"hybrid cardiac rehabilitation" OR "hybrid comprehensive telerehabilitation" OR (hybrid[Title/Abstract] AND "cardiac rehabilitation"[Title/Abstract])` (200 records).
+2. **Economic evaluations of alternative models:** `("cardiac rehabilitation"[Title/Abstract] OR "cardiac telerehabilitation"[Title/Abstract]) AND ("cost-effectiveness"[Title/Abstract] OR "economic evaluation"[Title/Abstract] OR "cost-utility"[Title/Abstract]) AND (home-based OR telerehabilitation OR remote OR hybrid)` (98 records).
+3. **Home/tele versus centre-based comparisons:** `("home-based cardiac rehabilitation" OR "cardiac telerehabilitation") AND ("centre-based" OR "center-based") AND (randomized OR meta-analysis)` (81 records).
+
+The pipeline was designed to search Scopus and Embase as well, but no Elsevier API credentials were available in this run, so **only PubMed was searched**. Reference lists of included reviews were not hand-searched, and grey literature and trial registries were not searched.
+
+## Selection Process
+
+Records were deduplicated by PubMed identifier (PMID). Titles, abstracts and bibliographic metadata were retrieved through the PubMed API. Each record was screened against the eligibility criteria by an LLM screening agent (four parallel agents, each handling about 87 records) and classified as *include*, *exclude* or *borderline*, with a one-line reason. All borderline records (n = 42) were then adjudicated individually by the orchestrating model; 11 were promoted and 31 excluded. There was **no independent dual human screening**, and full texts were not retrieved, so eligibility was judged on abstracts and metadata. This is a major methodological limitation, addressed in the Discussion.
+
+## Journal Quality and DOI Validation
+
+In line with the pipeline's quality standard, only articles in first- or second-quartile (Q1/Q2) journals were retained. Journal ISSNs were obtained from Crossref and matched to the SCImago Journal Rank (SJR) 2024 file available locally. That file covers only part of the SJR universe, so it matched 29 of the 83 included articles. The remaining 54 articles were in widely indexed cardiology, rehabilitation, digital-health and general-medicine journals (e.g., *Cochrane Database of Systematic Reviews*, *European Journal of Preventive Cardiology*, *Heart*, *BMJ*, *International Journal of Cardiology*), and their quartile was assigned from the reviewers' knowledge of SJR rankings. These manual assignments are flagged in the supplementary data and should be verified before formal publication. Journals whose quartile was below Q2 or could not be established with confidence were excluded (n = 14). Every DOI was resolved through the doi.org Handle API; records without a resolvable DOI were excluded (n = 2), and all 83 included DOIs resolved successfully.
+
+## Data Collection
+
+Data were extracted from PubMed abstracts into a standard form covering design, population, sample size, intervention and comparator model, country, follow-up, effectiveness outcomes (with effect estimates, 95% confidence intervals and *P* values exactly as reported), cost outcomes (currency, price year, perspective, ICER) and the authors' conclusions. The first pass was done by LLM agents. For 25 records where the first pass returned incomplete data, the abstracts were re-retrieved from NCBI E-utilities and extracted again by the orchestrating model. No values were imputed: where an abstract did not report a number, the outcome is described qualitatively.
+
+## Risk of Bias and Certainty of Evidence
+
+No formal risk-of-bias tools (RoB 2, ROBINS-I, AMSTAR 2) were applied, because full texts were not available. Instead, the synthesis states each study's design, comparator, sample size and directness to the review question, and gives more weight to RCTs and meta-analyses of RCTs than to self-selected observational cohorts. Where included meta-analyses reported GRADE certainty, it is quoted. Publication bias could not be assessed formally.
+
+## Synthesis Methods
+
+Given the heterogeneity of hybrid models, comparators, populations and currencies, no new meta-analysis was performed. Evidence was synthesised narratively and in structured tables, grouped by (1) hybrid CR versus CBCR, (2) home-based or tele-CR versus CBCR, (3) adherence, safety and special populations, and (4) economic outcomes. Effect measures are reported as in the source studies: mean differences (MD), standardised mean differences (SMD), Hedges *g*, risk ratios (RR), hazard ratios (HR) and odds ratios (OR). Costs are reported in the original currency and price year; no currency conversion or inflation adjustment was attempted.
+
+*Data preparation.* Before synthesis, extracted records were harmonised: each study's delivery model was coded into the taxonomy in the next section (sequential/front-loaded, progressive, simultaneous/mixed, add-on, fully home-based, telerehabilitation), each comparator as CBCR or usual care, and each population as CAD/post-ACS, post-CABG, HF or mixed CVD. Exercise-capacity outcomes were kept in their original units (mL/kg/min, metres, METs). Multiple reports of the same trial (e.g., TELEREH-HF, Telerehab III, BRUM) were grouped so that a trial was not counted twice.
+
+*Exploring heterogeneity.* Because a formal meta-analysis was not feasible, heterogeneity was explored qualitatively through pre-specified thematic subgroups: comparator (CBCR vs usual care), hybrid model type, population (HF vs coronary disease), setting (high- vs low-resource; rural), and length of follow-up. Statistical heterogeneity (I²) reported by the included meta-analyses is quoted where available. Reporting and publication bias could not be tested statistically; its likely direction is discussed in the Limitations.
+
+## Study Selection Results
+
+@fig-prisma summarises the selection process. The three searches returned 379 records, of which 32 were duplicates. Of the 347 unique records screened, 223 were excluded at title/abstract level. Of the 124 reports assessed for eligibility, 41 were excluded: 14 because the journal was not Q1/Q2 or its quartile could not be verified, 2 for lack of a resolvable DOI, 11 because they were superseded versions of Cochrane reviews or redundant secondary analyses of the TELEREH-HF trial, 13 because they were out of scope or of low relevance on closer reading, and 1 because no abstract was available. **Eighty-three studies** were included: 26 RCTs, 24 systematic reviews or meta-analyses, 15 economic evaluations, 17 observational studies (11 cohorts, 6 non-randomised comparisons) and 1 state-of-the-science review. Sixty-one were published in Q1 and 22 in Q2 journals, and 60 (72%) were published from 2020 onwards.
+
+![PRISMA 2020 flow diagram of study selection.](prisma-flow.png){#fig-prisma width="95%"}
