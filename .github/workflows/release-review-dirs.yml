@@ -1,0 +1,114 @@
+name: Render & Release Topic Reviews (output-*/)
+
+# Renders standalone reviews kept in output-<topic>/ folders (each with its own
+# literature_review.qmd) and publishes one GitHub Release per changed folder.
+# The original render-release.yml keeps handling output/.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'output-*/**'
+  workflow_dispatch:
+    inputs:
+      review_dir:
+        description: 'Review folder to render and release (e.g. output-hcr)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      dirs: ${{ steps.dirs.outputs.dirs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find review folders to release
+        id: dirs
+        env:
+          INPUT_DIR: ${{ github.event.inputs.review_dir }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$INPUT_DIR" ]; then
+            candidates="$INPUT_DIR"
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            candidates=$(git diff-tree --no-commit-id --name-only -r HEAD | grep '^output-' | cut -d/ -f1 | sort -u)
+          else
+            candidates=$(git diff --name-only "$BEFORE" HEAD | grep '^output-' | cut -d/ -f1 | sort -u)
+          fi
+          dirs=()
+          for d in $candidates; do
+            if [ -f "$d/literature_review.qmd" ]; then dirs+=("$d"); fi
+          done
+          json=$(printf '%s\n' "${dirs[@]}" | jq -R . | jq -cs 'map(select(length>0))')
+          echo "Review folders: $json"
+          echo "dirs=$json" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: detect
+    if: ${{ needs.detect.outputs.dirs != '[]' && needs.detect.outputs.dirs != '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: ${{ fromJson(needs.detect.outputs.dirs) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.7.32'
+
+      - name: Install TinyTeX (only for LaTeX-based reviews)
+        run: |
+          if ! grep -q '^\s*typst:' "${{ matrix.dir }}/literature_review.qmd"; then
+            quarto install tinytex --update-path
+          fi
+
+      - name: Render all formats declared in the document
+        working-directory: ${{ matrix.dir }}
+        run: quarto render literature_review.qmd
+
+      - name: Package release assets
+        id: pkg
+        env:
+          DIR: ${{ matrix.dir }}
+        run: |
+          slug="${DIR#output-}"
+          stamp=$(date +%Y%m%d-%H%M%S)
+          mkdir -p dist
+          for ext in pdf docx html; do
+            [ -f "$DIR/literature_review.$ext" ] && cp "$DIR/literature_review.$ext" "dist/review-$slug.$ext"
+          done
+          cp "$DIR/references.bib" "dist/review-$slug-references.bib"
+          [ -f "$DIR/prisma-flow.png" ] && cp "$DIR/prisma-flow.png" "dist/review-$slug-prisma-flow.png"
+          [ -f "$DIR/data/included_studies.csv" ] && cp "$DIR/data/included_studies.csv" "dist/review-$slug-included-studies.csv"
+          (cd "$DIR" && zip -qr "../dist/review-$slug-quarto-source.zip" . -x 'literature_review.pdf' 'literature_review.docx' 'literature_review.html' 'literature_review_files/*')
+          if [ -f "$DIR/RELEASE_NOTES.md" ]; then cp "$DIR/RELEASE_NOTES.md" dist-notes.md
+          else echo "Automated literature review rendered from \`$DIR/\`." > dist-notes.md; fi
+          title=$(grep -m1 '^title:' "$DIR/literature_review.qmd" | sed 's/^title:[[:space:]]*//; s/^"//; s/"$//')
+          echo "tag=review-$slug-$stamp" >> "$GITHUB_OUTPUT"
+          echo "title=$title" >> "$GITHUB_OUTPUT"
+          ls -la dist
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pkg.outputs.tag }}
+          name: ${{ steps.pkg.outputs.title }}
+          body_path: dist-notes.md
+          files: dist/*
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pkg.outputs.tag }}
+          path: dist/*
+          retention-days: 90
