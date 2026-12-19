@@ -9,16 +9,7 @@ AI-assisted systematic review produced with the robust-lit-review pipeline (PubM
 - Evidence on mortality and hospitalisation is insufficient. Adherence gains appear mainly where access to a centre is limited.
 - Programme delivery costs are usually lower for remote/asynchronous components. Health-care and societal costs are similar or lower. Cost-effectiveness depends on programme design and context.
 
-**Assets**
-| File | Description |
-|---|---|
-| `review-hcr.pdf` | Full review (Typst render) |
-| `review-hcr.docx` | Word version |
-| `review-hcr.html` | Self-contained HTML |
-| `review-hcr-references.bib` | BibTeX (83 entries, from Crossref) |
-| `review-hcr-prisma-flow.png` | PRISMA 2020 flow diagram |
-| `review-hcr-included-studies.csv` | Extraction table, including quartile source flags |
-| `review-hcr-quarto-source.zip` | Quarto sources, sections, screening data |
+**Asset:** `review-hcr.pdf`, the full review as a PDF. Sources, BibTeX and extraction data are in the repository under `output-hcr/`.
 
 **Limitations:** PubMed only (no Scopus/Embase); LLM-assisted screening and extraction without dual human review; abstract-level appraisal with no formal risk-of-bias/GRADE assessment; 54 journal quartiles assigned manually. Verify all figures against the primary sources before clinical, academic or policy use.
 

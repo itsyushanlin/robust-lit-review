@@ -1,7 +1,8 @@
 name: Render & Release Topic Reviews (output-*/)
 
 # Renders standalone reviews kept in output-<topic>/ folders (each with its own
-# literature_review.qmd) and publishes one GitHub Release per changed folder.
+# literature_review.qmd) to PDF and publishes one GitHub Release per changed
+# folder, with the PDF as the only release asset.
 # The original render-release.yml keeps handling output/.
 
 on:
@@ -72,11 +73,16 @@ jobs:
             quarto install tinytex --update-path
           fi
 
-      - name: Render all formats declared in the document
+      - name: Render PDF
         working-directory: ${{ matrix.dir }}
-        run: quarto render literature_review.qmd
+        run: |
+          if grep -q '^\s*typst:' literature_review.qmd; then
+            quarto render literature_review.qmd --to typst
+          else
+            quarto render literature_review.qmd --to pdf
+          fi
 
-      - name: Package release assets
+      - name: Package release asset (PDF only)
         id: pkg
         env:
           DIR: ${{ matrix.dir }}
@@ -84,13 +90,7 @@ jobs:
           slug="${DIR#output-}"
           stamp=$(date +%Y%m%d-%H%M%S)
           mkdir -p dist
-          for ext in pdf docx html; do
-            [ -f "$DIR/literature_review.$ext" ] && cp "$DIR/literature_review.$ext" "dist/review-$slug.$ext"
-          done
-          cp "$DIR/references.bib" "dist/review-$slug-references.bib"
-          [ -f "$DIR/prisma-flow.png" ] && cp "$DIR/prisma-flow.png" "dist/review-$slug-prisma-flow.png"
-          [ -f "$DIR/data/included_studies.csv" ] && cp "$DIR/data/included_studies.csv" "dist/review-$slug-included-studies.csv"
-          (cd "$DIR" && zip -qr "../dist/review-$slug-quarto-source.zip" . -x 'literature_review.pdf' 'literature_review.docx' 'literature_review.html' 'literature_review_files/*')
+          cp "$DIR/literature_review.pdf" "dist/review-$slug.pdf"
           if [ -f "$DIR/RELEASE_NOTES.md" ]; then cp "$DIR/RELEASE_NOTES.md" dist-notes.md
           else echo "Automated literature review rendered from \`$DIR/\`." > dist-notes.md; fi
           title=$(grep -m1 '^title:' "$DIR/literature_review.qmd" | sed 's/^title:[[:space:]]*//; s/^"//; s/"$//')
@@ -104,11 +104,11 @@ jobs:
           tag_name: ${{ steps.pkg.outputs.tag }}
           name: ${{ steps.pkg.outputs.title }}
           body_path: dist-notes.md
-          files: dist/*
+          files: dist/*.pdf
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.pkg.outputs.tag }}
-          path: dist/*
+          path: dist/*.pdf
           retention-days: 90
