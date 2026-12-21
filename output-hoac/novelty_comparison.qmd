@@ -160,7 +160,7 @@ HOAC II、Cahalin 2001、Schenkman 2006、Kenyon 2013、**de Rooij 2014**、van 
 - **專案提供的 PDF：** HOAC II、HOP-FA、下背痛個案與 PT-CRT 均納入比對。眩暈個案（[10.7243/2055-2386-4-2](https://doi.org/10.7243/2055-2386-4-2)）採用 APTA 病人處理模型，並非 HOAC 的擴充，因此未列入；PTpedia 是 HOAC II 的二手整理，也未列入。PDF 未放進存放庫。
 - **不是系統性回顧。** 沒有雙人獨立篩選，也沒有檢索 CINAHL、Embase、Scopus、書籍與會議摘要。判讀由 AI 完成，投稿前需由作者對照原文確認。
 - **未套用存放庫的 Q1／Q2 期刊篩選，** 因為新穎性查證需要納入所有可能的先例，不論期刊等級。
-- **引用核對：** 所有 DOI 的題名、作者、年份與卷期均以 Crossref 登錄資料核對。Crossref 未顯示更正或撤稿註記，但這不等於完整的撤稿查核。
+- **引用核對：** 所有 DOI 的題名、作者、年份與卷期均以 Crossref 登錄資料核對，23 筆 DOI 也都通過 doi.org handle API 驗證。Crossref 未顯示更正或撤稿註記，但這不等於完整的撤稿查核。
 - 2026 年 ESC 心臟復健指引（[10.1093/eurheartj/ehag099](https://doi.org/10.1093/eurheartj/ehag099)）只確認了書目，尚未閱讀；撰寫安全與劑量內容前應先查閱。
 
 # 參考文獻
